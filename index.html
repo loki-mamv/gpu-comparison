@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NVIDIA 3090 vs Mac Studio Ultra — Local AI Inference</title>
+    <title>Local AI Hardware — 2026 Buyer's Guide</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
@@ -25,6 +25,7 @@
             --purple: #a855f7;
             --purple-dim: rgba(168,85,247,0.15);
             --cyan: #06b6d4;
+            --cyan-dim: rgba(6,182,212,0.15);
             --accent: #22c55e;
             --font-display: 'Space Grotesk', sans-serif;
             --font-body: 'DM Sans', sans-serif;
@@ -69,7 +70,7 @@
             top: 0;
             left: 0;
             height: 3px;
-            background: linear-gradient(90deg, var(--green), var(--cyan));
+            background: linear-gradient(90deg, var(--green), var(--cyan), var(--purple));
             width: 0%;
             z-index: 100;
             transition: width 0.3s ease;
@@ -123,120 +124,311 @@
         /* ---- TITLE SLIDE ---- */
         .title-slide {
             text-align: center;
-            background: radial-gradient(ellipse at 30% 50%, rgba(34,197,94,0.08) 0%, transparent 60%),
-                        radial-gradient(ellipse at 70% 50%, rgba(59,130,246,0.08) 0%, transparent 60%),
+            background: radial-gradient(ellipse at 20% 50%, rgba(34,197,94,0.07) 0%, transparent 55%),
+                        radial-gradient(ellipse at 50% 50%, rgba(6,182,212,0.06) 0%, transparent 55%),
+                        radial-gradient(ellipse at 80% 50%, rgba(168,85,247,0.07) 0%, transparent 55%),
                         var(--bg);
         }
 
         .title-slide h1 {
-            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-size: clamp(2rem, 4.5vw, 3.5rem);
             font-weight: 700;
             line-height: 1.15;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
         }
 
         .title-slide .subtitle {
-            font-size: clamp(1rem, 2vw, 1.4rem);
+            font-size: clamp(0.95rem, 1.8vw, 1.25rem);
             color: var(--text-dim);
-            max-width: 600px;
-            margin: 0 auto 40px;
+            max-width: 640px;
+            margin: 0 auto 36px;
         }
 
-        .vs-badge {
-            display: inline-flex;
-            gap: 20px;
-            align-items: center;
+        .tier-badges {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .chip {
+            padding: 8px 18px;
+            border-radius: 10px;
             font-family: var(--font-display);
-            font-size: 1.3rem;
+            font-size: 0.85rem;
             font-weight: 600;
+            letter-spacing: 0.3px;
         }
 
-        .vs-badge .chip {
-            padding: 10px 24px;
-            border-radius: 12px;
-            letter-spacing: 0.5px;
+        .chip-green  { background: var(--green-dim);  color: var(--green);  }
+        .chip-red    { background: var(--red-dim);    color: var(--red);    }
+        .chip-cyan   { background: var(--cyan-dim);   color: var(--cyan);   }
+        .chip-blue   { background: var(--blue-dim);   color: var(--blue);   }
+        .chip-purple { background: var(--purple-dim); color: var(--purple); }
+
+        .tier-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 500;
+            opacity: 0.7;
+            margin-bottom: 2px;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
         }
 
-        .chip-green { background: var(--green-dim); color: var(--green); }
-        .chip-blue { background: var(--blue-dim); color: var(--blue); }
-        .vs-badge .vs { color: var(--text-dim); font-size: 0.9rem; }
+        .chip-price {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+        }
 
-        /* ---- SPEC TABLE SLIDE ---- */
-        .spec-grid {
-            display: grid;
-            grid-template-columns: 200px 1fr 1fr;
-            gap: 0;
-            max-width: 900px;
-            margin: 30px auto 0;
+        /* ---- 5-COL SPEC GRID ---- */
+        .spec-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 28px;
             border-radius: 16px;
-            overflow: hidden;
             border: 1px solid rgba(255,255,255,0.08);
         }
 
-        .spec-grid .header {
+        .spec-grid-5 {
+            display: grid;
+            grid-template-columns: 160px repeat(5, 1fr);
+            min-width: 820px;
+        }
+
+        .spec-grid-5 .hdr {
             background: rgba(255,255,255,0.05);
-            padding: 14px 20px;
+            padding: 12px 16px;
             font-family: var(--font-display);
             font-weight: 600;
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             color: var(--text-dim);
             border-bottom: 1px solid rgba(255,255,255,0.06);
         }
 
-        .spec-grid .cell {
-            padding: 14px 20px;
+        .spec-grid-5 .cell {
+            padding: 12px 16px;
             border-bottom: 1px solid rgba(255,255,255,0.04);
-            font-size: 0.95rem;
+            font-size: 0.88rem;
             line-height: 1.4;
         }
 
-        .spec-grid .label {
+        .spec-grid-5 .lbl {
             background: rgba(255,255,255,0.02);
             font-weight: 500;
             color: var(--text-dim);
+            font-size: 0.82rem;
         }
 
         .winner { color: var(--green); font-weight: 600; }
-        .loser { color: var(--text-dim); }
+        .loser  { color: var(--text-dim); }
+        .warn   { color: var(--orange); }
+        .no     { color: var(--red); }
 
-        /* ---- COMPARISON CARDS ---- */
+        /* ---- SECTION HEADERS ---- */
+        .slide h2 {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            margin-bottom: 6px;
+        }
+
+        .slide .section-sub {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        /* ---- METRIC BARS ---- */
+        .metric-section { max-width: 860px; margin: 0 auto; }
+
+        .metric-group { margin-bottom: 18px; }
+
+        .metric-group-label {
+            font-size: 0.82rem;
+            color: var(--text-dim);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .bar-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            width: 68px;
+            flex-shrink: 0;
+            text-align: right;
+        }
+
+        .bar-wrap {
+            flex: 1;
+            height: 28px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 7px;
+            overflow: visible;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #fff;
+            transition: width 1s ease;
+            white-space: nowrap;
+            min-width: 2px;
+            position: relative;
+        }
+
+        .bar-val-outside {
+            position: absolute;
+            left: calc(100% + 8px);
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .bar-green  { background: linear-gradient(90deg, #16a34a, #22c55e); }
+        .bar-red    { background: linear-gradient(90deg, #b91c1c, #ef4444); }
+        .bar-cyan   { background: linear-gradient(90deg, #0e7490, #06b6d4); }
+        .bar-blue   { background: linear-gradient(90deg, #1d4ed8, #3b82f6); }
+        .bar-purple { background: linear-gradient(90deg, #7e22ce, #a855f7); }
+
+        /* ---- MODEL COMPAT GRID ---- */
+        .model-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .model-grid {
+            display: grid;
+            grid-template-columns: 190px repeat(5, 1fr);
+            min-width: 860px;
+        }
+
+        .model-grid .hdr {
+            background: rgba(255,255,255,0.05);
+            padding: 11px 14px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-dim);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .model-grid .cell {
+            padding: 11px 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 0.83rem;
+            line-height: 1.4;
+        }
+
+        .model-grid .lbl {
+            background: rgba(255,255,255,0.02);
+            font-weight: 500;
+            color: var(--text-dim);
+            font-size: 0.8rem;
+        }
+
+        /* ---- COST TABLE ---- */
+        .cost-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 24px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .cost-grid {
+            display: grid;
+            grid-template-columns: 180px repeat(5, 1fr);
+            min-width: 860px;
+        }
+
+        .cost-grid .hdr {
+            background: rgba(255,255,255,0.05);
+            padding: 12px 16px;
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-dim);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .cost-grid .cell {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 0.87rem;
+            line-height: 1.4;
+        }
+
+        .cost-grid .lbl {
+            background: rgba(255,255,255,0.02);
+            font-weight: 500;
+            color: var(--text-dim);
+            font-size: 0.82rem;
+        }
+
+        /* ---- COMPARE CARDS ---- */
         .compare-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            max-width: 900px;
-            margin: 30px auto 0;
+            gap: 20px;
+            max-width: 920px;
+            margin: 24px auto 0;
         }
 
         .compare-card {
             background: var(--bg-card);
             border-radius: 16px;
-            padding: 28px;
+            padding: 26px;
             border: 1px solid rgba(255,255,255,0.06);
         }
 
         .compare-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 16px;
+            font-size: 1rem;
+            margin-bottom: 14px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
 
         .compare-card ul {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
         }
 
         .compare-card li {
-            font-size: 0.9rem;
+            font-size: 0.87rem;
             color: var(--text);
             line-height: 1.5;
-            padding-left: 20px;
+            padding-left: 18px;
             position: relative;
         }
 
@@ -245,205 +437,136 @@
             position: absolute;
             left: 0;
             top: 8px;
-            width: 6px;
-            height: 6px;
+            width: 5px;
+            height: 5px;
             border-radius: 50%;
         }
 
-        .card-green li::before { background: var(--green); }
-        .card-blue li::before { background: var(--blue); }
-
-        /* ---- VERDICT / BOTTOM LINE ---- */
-        .verdict-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            max-width: 900px;
-            margin: 30px auto 0;
-        }
-
-        .verdict-card {
-            border-radius: 16px;
-            padding: 32px;
-            text-align: center;
-        }
-
-        .verdict-card h3 { font-size: 1.3rem; margin-bottom: 8px; }
-        .verdict-card .price { font-size: 2.4rem; font-weight: 700; font-family: var(--font-display); margin-bottom: 12px; }
-        .verdict-card .desc { color: var(--text-dim); font-size: 0.95rem; line-height: 1.5; }
-
-        .verdict-green { background: var(--green-dim); border: 1px solid rgba(34,197,94,0.25); }
-        .verdict-green .price { color: var(--green); }
-        .verdict-blue { background: var(--blue-dim); border: 1px solid rgba(59,130,246,0.25); }
-        .verdict-blue .price { color: var(--blue); }
-
-        /* ---- METRIC BARS ---- */
-        .metric-row {
-            max-width: 800px;
-            margin: 10px auto;
-        }
-
-        .metric-label {
-            font-size: 0.85rem;
-            color: var(--text-dim);
-            margin-bottom: 6px;
-            font-weight: 500;
-        }
-
-        .metric-bars {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-        }
-
-        .bar-wrap {
-            flex: 1;
-            height: 32px;
-            background: rgba(255,255,255,0.04);
-            border-radius: 8px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .bar-fill {
-            height: 100%;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            padding-left: 12px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #fff;
-            transition: width 1s ease;
-        }
-
-        .bar-green { background: linear-gradient(90deg, #16a34a, #22c55e); }
-        .bar-blue { background: linear-gradient(90deg, #2563eb, #3b82f6); }
-
-        .bar-tag {
-            font-size: 0.75rem;
-            width: 50px;
-            text-align: right;
-            color: var(--text-dim);
-            flex-shrink: 0;
-        }
-
-        /* ---- SECTION HEADERS ---- */
-        .slide h2 {
-            font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-            margin-bottom: 8px;
-        }
-
-        .slide .section-sub {
-            color: var(--text-dim);
-            font-size: 1rem;
-            margin-bottom: 20px;
-        }
+        .card-green li::before  { background: var(--green);  }
+        .card-red li::before    { background: var(--red);    }
+        .card-cyan li::before   { background: var(--cyan);   }
+        .card-blue li::before   { background: var(--blue);   }
+        .card-purple li::before { background: var(--purple); }
 
         /* ---- SCENARIO CARDS ---- */
         .scenario-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-            max-width: 920px;
-            margin: 30px auto 0;
+            gap: 16px;
+            max-width: 980px;
+            margin: 24px auto 0;
         }
 
         .scenario-card {
             background: var(--bg-card);
-            border-radius: 16px;
-            padding: 28px;
+            border-radius: 14px;
+            padding: 22px;
             border: 1px solid rgba(255,255,255,0.06);
         }
 
-        .scenario-card .icon { font-size: 2rem; margin-bottom: 12px; }
-        .scenario-card h3 { font-size: 1rem; margin-bottom: 10px; }
-        .scenario-card p { font-size: 0.85rem; color: var(--text-dim); line-height: 1.5; }
-        .scenario-card .rec { margin-top: 12px; font-weight: 600; font-size: 0.9rem; }
-        .rec-green { color: var(--green); }
-        .rec-blue { color: var(--blue); }
+        .scenario-card .icon { font-size: 1.7rem; margin-bottom: 10px; }
+        .scenario-card h3 { font-size: 0.95rem; margin-bottom: 8px; }
+        .scenario-card p { font-size: 0.82rem; color: var(--text-dim); line-height: 1.5; }
+        .scenario-card .rec { margin-top: 10px; font-weight: 600; font-size: 0.85rem; line-height: 1.5; }
+
+        .rec-green  { color: var(--green);  }
+        .rec-red    { color: var(--red);    }
+        .rec-cyan   { color: var(--cyan);   }
+        .rec-blue   { color: var(--blue);   }
+        .rec-purple { color: var(--purple); }
         .rec-either { color: var(--orange); }
 
-        /* ---- COST TABLE ---- */
-        .cost-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 0;
-            max-width: 800px;
-            margin: 24px auto 0;
-            border-radius: 16px;
-            overflow: hidden;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .cost-grid .cell {
-            padding: 16px 20px;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-            font-size: 0.9rem;
-        }
-
-        .cost-grid .cell.header {
-            background: rgba(255,255,255,0.05);
-            font-family: var(--font-display);
-            font-weight: 600;
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-dim);
-        }
-
-        .cost-grid .cell.label { color: var(--text-dim); font-weight: 500; background: rgba(255,255,255,0.02); }
-
-        /* ---- BOTTOM LINE ---- */
-        .bottom-cards {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-            max-width: 900px;
-            margin: 30px auto 0;
-        }
-
-        .bottom-card {
-            border-radius: 16px;
-            padding: 32px;
-            border: 1px solid rgba(255,255,255,0.08);
-        }
-
-        .bottom-card h3 { font-size: 1.2rem; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
-        .bottom-card p { font-size: 0.9rem; color: var(--text-dim); line-height: 1.6; }
-        .bottom-card .highlight { color: var(--text-bright); font-weight: 600; }
-
+        /* ---- CALLOUT ---- */
         .callout {
             max-width: 900px;
-            margin: 30px auto 0;
+            margin: 20px auto 0;
             background: var(--bg-card);
-            border-radius: 16px;
-            padding: 28px 32px;
+            border-radius: 14px;
+            padding: 22px 28px;
             border-left: 4px solid var(--orange);
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             line-height: 1.6;
             color: var(--text);
         }
 
         .callout strong { color: var(--orange); }
 
-        /* ---- RESPONSIVE ---- */
-        @media (max-width: 768px) {
-            .slide { padding: 40px 28px; }
-            .spec-grid { grid-template-columns: 120px 1fr 1fr; font-size: 0.8rem; }
-            .compare-row, .verdict-grid, .bottom-cards { grid-template-columns: 1fr; }
-            .scenario-grid { grid-template-columns: 1fr; }
-            .cost-grid { grid-template-columns: 1fr 1fr 1fr; font-size: 0.8rem; }
-            .nav-dots { right: 12px; }
-            .vs-badge { flex-direction: column; gap: 10px; }
+        /* ---- BOTTOM LINE ---- */
+        .tier-cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            max-width: 1100px;
+            margin: 24px auto 0;
         }
 
-        @media (max-width: 480px) {
-            .slide { padding: 30px 18px; }
-            .title-slide h1 { font-size: 1.8rem; }
-            .spec-grid { grid-template-columns: 1fr; }
-            .spec-grid .header:first-child, .spec-grid .label { display: none; }
-            .cost-grid { grid-template-columns: 1fr; }
+        .tier-card {
+            border-radius: 14px;
+            padding: 22px 18px;
+            border: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+        }
+
+        .tier-card .tier-name {
+            font-family: var(--font-display);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            opacity: 0.7;
+        }
+
+        .tier-card .tier-price {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .tier-card .tier-for {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            line-height: 1.5;
+        }
+
+        .tier-card.t-green  { background: var(--green-dim);  border-color: rgba(34,197,94,0.2);  }
+        .tier-card.t-red    { background: var(--red-dim);    border-color: rgba(239,68,68,0.2);  }
+        .tier-card.t-cyan   { background: var(--cyan-dim);   border-color: rgba(6,182,212,0.2);  }
+        .tier-card.t-blue   { background: var(--blue-dim);   border-color: rgba(59,130,246,0.2); }
+        .tier-card.t-purple { background: var(--purple-dim); border-color: rgba(168,85,247,0.2); }
+
+        .tier-card.t-green  .tier-price { color: var(--green);  }
+        .tier-card.t-red    .tier-price { color: var(--red);    }
+        .tier-card.t-cyan   .tier-price { color: var(--cyan);   }
+        .tier-card.t-blue   .tier-price { color: var(--blue);   }
+        .tier-card.t-purple .tier-price { color: var(--purple); }
+
+        /* ---- VERDICT ---- */
+        .verdict-cards {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 14px;
+            max-width: 1100px;
+            margin: 24px auto 0;
+        }
+
+        /* ---- RESPONSIVE ---- */
+        @media (max-width: 900px) {
+            .slide { padding: 44px 32px; }
+            .scenario-grid { grid-template-columns: 1fr 1fr; }
+            .compare-row { grid-template-columns: 1fr; }
+            .tier-cards, .verdict-cards { grid-template-columns: repeat(2, 1fr); }
+            .nav-dots { right: 10px; }
+        }
+
+        @media (max-width: 600px) {
+            .slide { padding: 32px 18px; }
+            .title-slide h1 { font-size: 1.7rem; }
+            .scenario-grid { grid-template-columns: 1fr; }
+            .tier-cards, .verdict-cards { grid-template-columns: 1fr 1fr; }
+            .tier-badges { gap: 8px; }
+            .chip { padding: 7px 14px; font-size: 0.8rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -455,276 +578,537 @@
 <body>
 
 <div class="progress-bar" id="progress"></div>
-
 <nav class="nav-dots" id="navDots"></nav>
 
-<!-- SLIDE 1: TITLE -->
+<!-- ═══════════════════════════════════════════════
+     SLIDE 1: TITLE
+     ═══════════════════════════════════════════════ -->
 <section class="slide title-slide" data-title="Title">
-    <h1>NVIDIA RTX 3090<br>vs Mac Studio Ultra</h1>
-    <p class="subtitle">Which is the right local AI inference machine for you?</p>
-    <div style="display:flex;justify-content:center;">
-        <div class="vs-badge">
-            <span class="chip chip-green">RTX 3090 / 3090 Ti</span>
-            <span class="vs">VS</span>
-            <span class="chip chip-blue">Mac Studio M4 Ultra</span>
+    <h1>Local AI Hardware<br>2026 Buyer's Guide</h1>
+    <p class="subtitle">From $1,500 to $65,000 — finding the right local inference machine</p>
+
+    <div class="tier-badges">
+        <div class="chip chip-green">
+            <span class="tier-label">Budget</span>
+            <span class="chip-price">RTX 3090 Build</span>
+            <span style="font-size:0.8rem;opacity:0.8;">~$1,300–1,900</span>
+        </div>
+        <div class="chip chip-red">
+            <span class="tier-label">Mid</span>
+            <span class="chip-price">tinybox red v2</span>
+            <span style="font-size:0.8rem;opacity:0.8;">$12,000</span>
+        </div>
+        <div class="chip chip-cyan">
+            <span class="tier-label">Premium</span>
+            <span class="chip-price">M5 Max MBP 128GB</span>
+            <span style="font-size:0.8rem;opacity:0.8;">~$5,500</span>
+        </div>
+        <div class="chip chip-blue">
+            <span class="tier-label">High-End</span>
+            <span class="chip-price">M5 Ultra Mac Studio</span>
+            <span style="font-size:0.8rem;opacity:0.8;">~$8–10K · June 2026</span>
+        </div>
+        <div class="chip chip-purple">
+            <span class="tier-label">Enterprise</span>
+            <span class="chip-price">tinybox green v2</span>
+            <span style="font-size:0.8rem;opacity:0.8;">$65,000</span>
         </div>
     </div>
 </section>
 
-<!-- SLIDE 2: SPEC COMPARISON -->
+<!-- ═══════════════════════════════════════════════
+     SLIDE 2: SPEC COMPARISON
+     ═══════════════════════════════════════════════ -->
 <section class="slide" data-title="Specs">
     <h2>Raw Specs</h2>
-    <p class="section-sub">Hardware at a glance</p>
-    <div class="spec-grid">
-        <div class="header">Spec</div>
-        <div class="header" style="color:var(--green)">RTX 3090</div>
-        <div class="header" style="color:var(--blue)">M4 Ultra (192GB)</div>
+    <p class="section-sub">Hardware at a glance — five tiers</p>
 
-        <div class="cell label">VRAM / Unified Memory</div>
-        <div class="cell loser">24 GB GDDR6X</div>
-        <div class="cell winner">192 GB unified ✦</div>
+    <div class="spec-wrap">
+        <div class="spec-grid-5">
+            <div class="hdr">Spec</div>
+            <div class="hdr" style="color:var(--green)">RTX 3090</div>
+            <div class="hdr" style="color:var(--red)">tinybox red v2</div>
+            <div class="hdr" style="color:var(--cyan)">M5 Max MBP</div>
+            <div class="hdr" style="color:var(--blue)">M5 Ultra Studio</div>
+            <div class="hdr" style="color:var(--purple)">tinybox green v2</div>
 
-        <div class="cell label">Memory Bandwidth</div>
-        <div class="cell winner">936 GB/s ✦</div>
-        <div class="cell loser">819 GB/s</div>
+            <div class="cell lbl">GPU / Chip</div>
+            <div class="cell loser">1× RTX 3090</div>
+            <div class="cell" style="color:var(--red);font-weight:600">4× AMD 9070XT</div>
+            <div class="cell" style="color:var(--cyan);font-weight:600">Apple M5 Max</div>
+            <div class="cell" style="color:var(--blue);font-weight:600">Apple M5 Ultra</div>
+            <div class="cell" style="color:var(--purple);font-weight:600">4× RTX PRO 6000 BW</div>
 
-        <div class="cell label">FP16 Performance</div>
-        <div class="cell winner">~71 TFLOPS ✦</div>
-        <div class="cell loser">~54 TFLOPS (GPU cores)</div>
+            <div class="cell lbl">VRAM / Memory</div>
+            <div class="cell loser">24 GB GDDR6X</div>
+            <div class="cell loser">64 GB (16GB/card)</div>
+            <div class="cell" style="color:var(--cyan);font-weight:600">128 GB unified</div>
+            <div class="cell" style="color:var(--blue);font-weight:600">256 GB unified</div>
+            <div class="cell winner">384 GB (96GB/card) ✦</div>
 
-        <div class="cell label">Power Draw</div>
-        <div class="cell loser">350W (GPU alone)</div>
-        <div class="cell winner">~60W idle / 150W peak ✦</div>
+            <div class="cell lbl">Memory Bandwidth</div>
+            <div class="cell loser">936 GB/s</div>
+            <div class="cell" style="color:var(--red);font-weight:600">2,560 GB/s</div>
+            <div class="cell loser">614 GB/s</div>
+            <div class="cell loser">~1,228 GB/s est.</div>
+            <div class="cell winner">7,168 GB/s ✦</div>
 
-        <div class="cell label">Noise</div>
-        <div class="cell loser">Loud under load</div>
-        <div class="cell winner">Near silent ✦</div>
+            <div class="cell lbl">FP16 Performance</div>
+            <div class="cell loser">~71 TFLOPS</div>
+            <div class="cell loser">778 TFLOPS</div>
+            <div class="cell loser">~30 TFLOPS GPU</div>
+            <div class="cell loser">~60 TFLOPS GPU</div>
+            <div class="cell winner">3,086 TFLOPS ✦</div>
 
-        <div class="cell label">Form Factor</div>
-        <div class="cell loser">Needs tower PC + PSU</div>
-        <div class="cell winner">7.7" square box ✦</div>
+            <div class="cell lbl">CPU</div>
+            <div class="cell loser">Varies (DIY)</div>
+            <div class="cell" style="color:var(--red)">32-core AMD EPYC</div>
+            <div class="cell" style="color:var(--cyan)">18-core M5 Max</div>
+            <div class="cell" style="color:var(--blue)">~36-core M5 Ultra</div>
+            <div class="cell" style="color:var(--purple)">32-core AMD GENOA</div>
 
-        <div class="cell label">Neural Engine</div>
-        <div class="cell loser">Tensor Cores (3rd gen)</div>
-        <div class="cell winner">32-core Neural Engine ✦</div>
+            <div class="cell lbl">System RAM</div>
+            <div class="cell loser">Varies (32–64GB)</div>
+            <div class="cell">128 GB</div>
+            <div class="cell" style="color:var(--cyan);font-weight:600">128 GB unified</div>
+            <div class="cell" style="color:var(--blue);font-weight:600">256 GB unified</div>
+            <div class="cell">192 GB</div>
 
-        <div class="cell label">Max Model Size (FP16)</div>
-        <div class="cell loser">~10-12B params</div>
-        <div class="cell winner">~90-100B params ✦</div>
+            <div class="cell lbl">Power Draw</div>
+            <div class="cell loser">350W GPU alone</div>
+            <div class="cell loser">1,600W system</div>
+            <div class="cell winner">~30W avg ✦</div>
+            <div class="cell winner">~60W avg ✦</div>
+            <div class="cell loser">~2,000W+ system</div>
 
-        <div class="cell label">Max Model Size (Q4)</div>
-        <div class="cell loser">~25-30B params</div>
-        <div class="cell winner">~180-230B params ✦</div>
+            <div class="cell lbl">Noise</div>
+            <div class="cell loser">Loud under load</div>
+            <div class="cell loser">&lt;50 dB</div>
+            <div class="cell winner">Silent ✦</div>
+            <div class="cell winner">Silent ✦</div>
+            <div class="cell loser">Data center</div>
+
+            <div class="cell lbl">Form Factor</div>
+            <div class="cell loser">Tower PC build</div>
+            <div class="cell">Rack / freestanding</div>
+            <div class="cell winner">Laptop ✦</div>
+            <div class="cell winner">7.7" desk box ✦</div>
+            <div class="cell">Rack / freestanding</div>
+
+            <div class="cell lbl">Availability</div>
+            <div class="cell winner">Now (used market) ✦</div>
+            <div class="cell winner">In stock, ships 1 wk ✦</div>
+            <div class="cell winner">Now ✦</div>
+            <div class="cell warn">~June 2026</div>
+            <div class="cell winner">In stock ✦</div>
+        </div>
     </div>
 </section>
 
-<!-- SLIDE 3: THE BIG DIFFERENCE — MEMORY -->
+<!-- ═══════════════════════════════════════════════
+     SLIDE 3: MEMORY
+     ═══════════════════════════════════════════════ -->
 <section class="slide" data-title="Memory">
-    <h2>The #1 Difference: Memory</h2>
-    <p class="section-sub">This is where the 3090's ceiling hits hard</p>
+    <h2>The #1 Factor: Memory</h2>
+    <p class="section-sub">Model memory determines what you can run — everything else is secondary</p>
 
-    <div class="metric-row" style="margin-top:30px;">
-        <div class="metric-label">Usable VRAM for models</div>
-        <div class="metric-bars">
-            <span class="bar-tag">3090</span>
-            <div class="bar-wrap"><div class="bar-fill bar-green" style="width:12.5%">24 GB</div></div>
+    <div class="metric-section" style="margin-top:28px;">
+        <div class="metric-group">
+            <div class="metric-group-label">Usable GPU / Unified Memory for Models</div>
+
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--green)">3090</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-green" style="width:6.25%">
+                        <span class="bar-val-outside" style="color:var(--green)">24 GB</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--red)">tb red</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-red" style="width:16.7%">
+                        <span class="bar-val-outside" style="color:var(--red)">64 GB (4 cards)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--cyan)">M5 Max</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-cyan" style="width:33.3%">
+                        <span class="bar-val-outside" style="color:var(--cyan)">128 GB unified</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--blue)">M5 Ultra</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-blue" style="width:66.7%">
+                        <span class="bar-val-outside" style="color:var(--blue)">256 GB unified</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--purple)">tb green</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-purple" style="width:100%">
+                        <span style="padding-left:10px">384 GB</span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-    <div class="metric-row">
-        <div class="metric-bars">
-            <span class="bar-tag">Ultra</span>
-            <div class="bar-wrap"><div class="bar-fill bar-blue" style="width:100%">192 GB</div></div>
-        </div>
-    </div>
 
-    <div class="callout" style="margin-top:30px;">
-        <strong>Why this matters:</strong> LLM inference is memory-bound, not compute-bound. A model that doesn't fit in memory either can't run at all, or spills to disk and becomes 10-100x slower. The 3090's 24GB is the hard wall — the Ultra's 192GB is a wide-open runway.
+    <div class="callout" style="border-left-color:var(--cyan);">
+        <strong>Why this matters:</strong> LLM inference is memory-bound, not compute-bound. A model that doesn't fit in memory can't run — or spills to disk at 100× slower speeds. The 3090's 24 GB is a hard ceiling. The tinybox red splits 64 GB across 4 cards (16 GB each), helping with parallelism but limiting single-GPU models. Apple silicon's unified memory is the real game-changer — 128–256 GB at CPU+GPU speeds.
     </div>
 </section>
 
-<!-- SLIDE 4: WHAT CAN YOU ACTUALLY RUN? -->
+<!-- ═══════════════════════════════════════════════
+     SLIDE 4: MODEL COMPATIBILITY
+     ═══════════════════════════════════════════════ -->
 <section class="slide" data-title="Models">
     <h2>What Can You Actually Run?</h2>
-    <p class="section-sub">Model compatibility at each tier</p>
+    <p class="section-sub">Model compatibility across all five tiers</p>
 
-    <div class="spec-grid" style="max-width:920px;">
-        <div class="header">Model</div>
-        <div class="header" style="color:var(--green)">3090 (24GB)</div>
-        <div class="header" style="color:var(--blue)">Ultra (192GB)</div>
+    <div class="model-wrap">
+        <div class="model-grid">
+            <div class="hdr">Model</div>
+            <div class="hdr" style="color:var(--green)">3090<br><span style="opacity:0.6;font-size:0.68rem">24 GB</span></div>
+            <div class="hdr" style="color:var(--red)">tinybox red<br><span style="opacity:0.6;font-size:0.68rem">64 GB / 16 per card</span></div>
+            <div class="hdr" style="color:var(--cyan)">M5 Max<br><span style="opacity:0.6;font-size:0.68rem">128 GB unified</span></div>
+            <div class="hdr" style="color:var(--blue)">M5 Ultra<br><span style="opacity:0.6;font-size:0.68rem">256 GB unified</span></div>
+            <div class="hdr" style="color:var(--purple)">tinybox green<br><span style="opacity:0.6;font-size:0.68rem">384 GB / 96 per card</span></div>
 
-        <div class="cell label">Llama 3.1 8B</div>
-        <div class="cell winner">✅ Full FP16, fast</div>
-        <div class="cell">✅ Overkill</div>
+            <div class="cell lbl">Llama 3.1 8B</div>
+            <div class="cell winner">✅ Full FP16, fast</div>
+            <div class="cell winner">✅ Trivial</div>
+            <div class="cell winner">✅ Blazing fast</div>
+            <div class="cell winner">✅ Many at once</div>
+            <div class="cell winner">✅ 10+ simultaneous</div>
 
-        <div class="cell label">Qwen 2.5 32B</div>
-        <div class="cell" style="color:var(--orange);">⚠️ Q4 only, tight</div>
-        <div class="cell winner">✅ Full FP16 ✦</div>
+            <div class="cell lbl">Qwen 2.5 27B</div>
+            <div class="cell warn">⚠️ Q4 only, tight</div>
+            <div class="cell winner">✅ FP16 no problem</div>
+            <div class="cell winner">✅ Full FP16</div>
+            <div class="cell winner">✅ Multiple copies</div>
+            <div class="cell winner">✅ Multiple copies</div>
 
-        <div class="cell label">Llama 3.1 70B</div>
-        <div class="cell" style="color:var(--red);">❌ Won't fit</div>
-        <div class="cell winner">✅ FP16 comfortably ✦</div>
+            <div class="cell lbl">Llama 3.1 70B</div>
+            <div class="cell no">❌ Won't fit</div>
+            <div class="cell warn">⚠️ Q4 tensor parallel<br><span style="font-size:0.75rem;color:var(--text-dim)">16GB/card limits single-GPU</span></div>
+            <div class="cell winner">✅ FP16 comfortably</div>
+            <div class="cell winner">✅ Multiple FP16</div>
+            <div class="cell winner">✅ Multiple FP16</div>
 
-        <div class="cell label">DeepSeek-V3 671B (MoE)</div>
-        <div class="cell" style="color:var(--red);">❌ Not a chance</div>
-        <div class="cell" style="color:var(--orange);">⚠️ Q2-Q3, slow</div>
+            <div class="cell lbl">120B (Qwen3.5 / GPT-OSS)</div>
+            <div class="cell no">❌ No</div>
+            <div class="cell warn">⚠️ Q3/Q4 only, tensor parallel</div>
+            <div class="cell winner">✅ Q4/Q8 comfortably ✦</div>
+            <div class="cell winner">✅ FP16 easily</div>
+            <div class="cell winner">✅ FP16, multiple</div>
 
-        <div class="cell label">Llama 3.1 405B</div>
-        <div class="cell" style="color:var(--red);">❌ No</div>
-        <div class="cell" style="color:var(--red);">❌ No (needs ~200GB Q4)</div>
+            <div class="cell lbl">DeepSeek-V3 671B (MoE)</div>
+            <div class="cell no">❌ No</div>
+            <div class="cell no">❌ No</div>
+            <div class="cell no">❌ No</div>
+            <div class="cell warn">⚠️ Q2-Q3 possible</div>
+            <div class="cell winner">✅ Full Q4+ ✦</div>
 
-        <div class="cell label">Multiple small models simultaneously</div>
-        <div class="cell" style="color:var(--red);">❌ 1 model maxes VRAM</div>
-        <div class="cell winner">✅ Run 3-5 models ✦</div>
+            <div class="cell lbl">400B+ models</div>
+            <div class="cell no">❌ No</div>
+            <div class="cell no">❌ No</div>
+            <div class="cell no">❌ No</div>
+            <div class="cell winner">✅ Q4 fits in 256 GB ✦</div>
+            <div class="cell winner">✅ Full Q8 ✦</div>
+
+            <div class="cell lbl">Multi-model serving</div>
+            <div class="cell no">❌ 1 model maxes VRAM</div>
+            <div class="cell warn">⚠️ Limited by 16GB/card</div>
+            <div class="cell winner">✅ 3–5 models</div>
+            <div class="cell winner">✅ 8+ models</div>
+            <div class="cell winner">✅ Production fleet</div>
+        </div>
     </div>
 </section>
 
-<!-- SLIDE 5: SPEED — tok/s -->
+<!-- ═══════════════════════════════════════════════
+     SLIDE 5: SPEED BENCHMARKS
+     ═══════════════════════════════════════════════ -->
 <section class="slide" data-title="Speed">
     <h2>Inference Speed</h2>
-    <p class="section-sub">Tokens per second — for models that fit on both</p>
+    <p class="section-sub">Real benchmarks — hardware-corner.net, March 2026</p>
 
-    <div style="max-width:800px;margin:30px auto 0;">
-        <div class="metric-row">
-            <div class="metric-label">Llama 3.1 8B (FP16) — tokens/sec</div>
-            <div class="metric-bars">
-                <span class="bar-tag">3090</span>
-                <div class="bar-wrap"><div class="bar-fill bar-green" style="width:90%">~100-120 t/s</div></div>
+    <div class="metric-section" style="margin-top:20px;">
+
+        <div class="metric-group">
+            <div class="metric-group-label">120B Model — Generation (tok/s) · gpt-oss-120B Q8</div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--green)">3090</span>
+                <div class="bar-wrap" style="background:rgba(239,68,68,0.08);">
+                    <div style="height:100%;display:flex;align-items:center;padding-left:10px;font-size:0.75rem;color:var(--red)">❌ Can't run (24 GB)</div>
+                </div>
             </div>
-        </div>
-        <div class="metric-row">
-            <div class="metric-bars">
-                <span class="bar-tag">Ultra</span>
-                <div class="bar-wrap"><div class="bar-fill bar-blue" style="width:55%">~55-70 t/s</div></div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--red)">tb red</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-red" style="width:22%">
+                        <span class="bar-val-outside" style="color:var(--red)">~40–60 t/s (est, tensor parallel)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--cyan)">M5 Max</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-cyan" style="width:39.8%">
+                        <span class="bar-val-outside" style="color:var(--cyan)">88 t/s generation</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--blue)">M5 Ultra</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-blue" style="width:65%">
+                        <span class="bar-val-outside" style="color:var(--blue)">~160–180 t/s (est)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--purple)">tb green</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-purple" style="width:100%">
+                        <span style="padding-left:10px">221 t/s (1 card) · 2.5× M5 Max</span>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="metric-row" style="margin-top:20px;">
-            <div class="metric-label">Qwen 2.5 32B (Q4) — tokens/sec</div>
-            <div class="metric-bars">
-                <span class="bar-tag">3090</span>
-                <div class="bar-wrap"><div class="bar-fill bar-green" style="width:60%">~25-35 t/s</div></div>
+        <div class="metric-group" style="margin-top:16px;">
+            <div class="metric-group-label">120B Model — Prompt Processing (tok/s) @ 4K context</div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--green)">3090</span>
+                <div class="bar-wrap" style="background:rgba(239,68,68,0.08);">
+                    <div style="height:100%;display:flex;align-items:center;padding-left:10px;font-size:0.75rem;color:var(--red)">❌ Can't run</div>
+                </div>
             </div>
-        </div>
-        <div class="metric-row">
-            <div class="metric-bars">
-                <span class="bar-tag">Ultra</span>
-                <div class="bar-wrap"><div class="bar-fill bar-blue" style="width:50%">~20-30 t/s</div></div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--cyan)">M5 Max</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-cyan" style="width:20.3%">
+                        <span class="bar-val-outside" style="color:var(--cyan)">1,325 t/s prompt</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--purple)">tb green</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-purple" style="width:100%">
+                        <span style="padding-left:10px">6,512 t/s prompt · 5× M5 Max</span>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="metric-row" style="margin-top:20px;">
-            <div class="metric-label">Llama 3.1 70B (Q4) — tokens/sec</div>
-            <div class="metric-bars">
-                <span class="bar-tag">3090</span>
-                <div class="bar-wrap"><div class="bar-fill bar-green" style="width:0%"><span style="position:absolute;left:8px;color:var(--red)">Can't run</span></div></div>
+        <div class="metric-group" style="margin-top:16px;">
+            <div class="metric-group-label">27B Model — Generation (tok/s) · Qwen 2.5 27B Q4</div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--green)">3090</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-green" style="width:13.5%">
+                        <span class="bar-val-outside" style="color:var(--green)">~30 t/s</span>
+                    </div>
+                </div>
             </div>
-        </div>
-        <div class="metric-row">
-            <div class="metric-bars">
-                <span class="bar-tag">Ultra</span>
-                <div class="bar-wrap"><div class="bar-fill bar-blue" style="width:40%">~15-22 t/s</div></div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--cyan)">M5 Max</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-cyan" style="width:54%">
+                        <span class="bar-val-outside" style="color:var(--cyan)">~120+ t/s</span>
+                    </div>
+                </div>
+            </div>
+            <div class="bar-row">
+                <span class="bar-label" style="color:var(--purple)">tb green</span>
+                <div class="bar-wrap">
+                    <div class="bar-fill bar-purple" style="width:100%">
+                        <span style="padding-left:10px">400+ t/s (est)</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="callout" style="margin-top:24px;">
-        <strong>Key insight:</strong> The 3090 is faster per-token for small models that fit in 24GB. But for anything larger — which is where the best models live — it simply can't play. Speed doesn't matter if the model won't load.
+    <div class="callout" style="margin-top:14px;padding:16px 22px;">
+        <strong>Key insight:</strong> The 3090 leads on tiny models (8B FP16: ~110 t/s) but can't play at 70B+. M5 Max is a remarkable laptop — 88 t/s on a 120B model. The tinybox green at 221 t/s (single card) is 2.5× faster and demolishes prompt processing at 6,512 t/s.
     </div>
 </section>
 
-<!-- SLIDE 6: COST BREAKDOWN -->
+<!-- ═══════════════════════════════════════════════
+     SLIDE 6: COST BREAKDOWN
+     ═══════════════════════════════════════════════ -->
 <section class="slide" data-title="Cost">
     <h2>Total Cost of Ownership</h2>
-    <p class="section-sub">The full picture — not just sticker price</p>
+    <p class="section-sub">Full picture — not just sticker price</p>
 
-    <div class="cost-grid">
-        <div class="cell header">Cost Item</div>
-        <div class="cell header" style="color:var(--green)">3090 Build</div>
-        <div class="cell header" style="color:var(--blue)">Mac Studio Ultra</div>
+    <div class="cost-wrap">
+        <div class="cost-grid">
+            <div class="hdr">Item</div>
+            <div class="hdr" style="color:var(--green)">RTX 3090</div>
+            <div class="hdr" style="color:var(--red)">tinybox red</div>
+            <div class="hdr" style="color:var(--cyan)">M5 Max MBP</div>
+            <div class="hdr" style="color:var(--blue)">M5 Ultra Studio</div>
+            <div class="hdr" style="color:var(--purple)">tinybox green</div>
 
-        <div class="cell label">GPU / Machine</div>
-        <div class="cell winner">$700-900 (used) ✦</div>
-        <div class="cell">$7,000-9,000</div>
+            <div class="cell lbl">Hardware</div>
+            <div class="cell winner" style="font-weight:700">~$1,300–1,900 ✦</div>
+            <div class="cell" style="color:var(--red);font-weight:700">$12,000</div>
+            <div class="cell" style="color:var(--cyan);font-weight:700">~$5,500</div>
+            <div class="cell" style="color:var(--blue);font-weight:700">~$8–10,000</div>
+            <div class="cell" style="color:var(--purple);font-weight:700">$65,000</div>
 
-        <div class="cell label">Rest of PC (CPU, PSU, case, RAM, SSD)</div>
-        <div class="cell">$600-1,000</div>
-        <div class="cell winner">Included ✦</div>
+            <div class="cell lbl">What's included</div>
+            <div class="cell loser">DIY: GPU + PC parts</div>
+            <div class="cell">Turnkey — everything</div>
+            <div class="cell">Turnkey — laptop</div>
+            <div class="cell">Turnkey — desktop</div>
+            <div class="cell">Turnkey — everything</div>
 
-        <div class="cell label">Total Hardware</div>
-        <div class="cell winner" style="font-weight:700;">~$1,300-1,900 ✦</div>
-        <div class="cell" style="font-weight:700;">~$7,000-9,000</div>
+            <div class="cell lbl">Power (24/7, 1 yr)</div>
+            <div class="cell loser">$250–350/yr</div>
+            <div class="cell loser">$1,200–1,500/yr</div>
+            <div class="cell winner">~$30–50/yr ✦</div>
+            <div class="cell winner">~$50–80/yr ✦</div>
+            <div class="cell loser">$2,000+/yr</div>
 
-        <div class="cell label">Power (24/7, 1 year)</div>
-        <div class="cell">$250-350/yr (200-300W avg)</div>
-        <div class="cell winner">$50-80/yr (40-60W avg) ✦</div>
+            <div class="cell lbl">Setup Complexity</div>
+            <div class="cell loser">Build PC + drivers + CUDA</div>
+            <div class="cell">Rack-ready, some config</div>
+            <div class="cell winner">Plug in, run Ollama ✦</div>
+            <div class="cell winner">Plug in, run Ollama ✦</div>
+            <div class="cell">Rack-ready, some config</div>
 
-        <div class="cell label">Noise</div>
-        <div class="cell">Needs separate room / closet</div>
-        <div class="cell winner">Desk-friendly ✦</div>
+            <div class="cell lbl">Noise / Location</div>
+            <div class="cell loser">Separate room needed</div>
+            <div class="cell loser">&lt;50 dB — closet/rack</div>
+            <div class="cell winner">Anywhere ✦</div>
+            <div class="cell winner">Desk-friendly ✦</div>
+            <div class="cell loser">Data center / rack room</div>
 
-        <div class="cell label">Setup Complexity</div>
-        <div class="cell">Build PC + drivers + CUDA</div>
-        <div class="cell winner">Plug in, run Ollama ✦</div>
+            <div class="cell lbl">Resale (2 yrs)</div>
+            <div class="cell loser">~40–50%</div>
+            <div class="cell">~50–60%</div>
+            <div class="cell winner">~65–75% ✦</div>
+            <div class="cell winner">~65–75% ✦</div>
+            <div class="cell loser">~40–50%</div>
 
-        <div class="cell label">Resale Value (2 yrs)</div>
-        <div class="cell">~40-50% of purchase</div>
-        <div class="cell winner">~65-75% of purchase ✦</div>
+            <div class="cell lbl">$/GB of memory</div>
+            <div class="cell">~$67/GB</div>
+            <div class="cell">~$188/GB</div>
+            <div class="cell winner">~$43/GB ✦</div>
+            <div class="cell">~$35–39/GB</div>
+            <div class="cell loser">~$169/GB</div>
+        </div>
     </div>
 </section>
 
-<!-- SLIDE 7: PROS / CONS SIDE BY SIDE -->
+<!-- ═══════════════════════════════════════════════
+     SLIDE 7: PROS & CONS
+     ═══════════════════════════════════════════════ -->
 <section class="slide" data-title="Pros & Cons">
-    <h2>Pros & Cons</h2>
-    <p class="section-sub">The honest tradeoffs</p>
+    <h2>Honest Tradeoffs</h2>
+    <p class="section-sub">What each tier does well — and where it falls short</p>
 
-    <div class="compare-row">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1050px;margin:22px auto 0;">
         <div class="compare-card card-green">
-            <h3><span style="color:var(--green)">●</span> RTX 3090</h3>
+            <h3><span style="color:var(--green)">●</span> RTX 3090 Build</h3>
             <ul>
-                <li><strong style="color:var(--green)">5-7x cheaper</strong> entry point</li>
-                <li>Faster tok/s on small models (8-13B)</li>
-                <li>Huge CUDA ecosystem — every ML tool supports it</li>
-                <li>Can fine-tune models (better training support)</li>
-                <li>Upgradeable — swap GPU later for 4090/5090</li>
-                <li>Best $/performance for models under 25B params</li>
+                <li><strong style="color:var(--green)">Cheapest entry</strong> — $1,300–1,900</li>
+                <li>Fastest on tiny models (8B FP16: ~110 t/s)</li>
+                <li>Best CUDA ecosystem for ML tools</li>
+                <li>Fine-tuning + training support</li>
+                <li>Upgradeable (swap for 4090/5090)</li>
             </ul>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(239,68,68,0.2);">
+                <div style="font-size:0.75rem;color:var(--red);font-weight:600;margin-bottom:6px;">↓ Downsides</div>
+                <ul>
+                    <li style="color:var(--text-dim)">24 GB ceiling — no 70B+ models</li>
+                    <li style="color:var(--text-dim)">Loud, hot, power-hungry</li>
+                    <li style="color:var(--text-dim)">Needs DIY assembly</li>
+                </ul>
+            </div>
         </div>
-        <div class="compare-card card-blue">
-            <h3><span style="color:var(--blue)">●</span> Mac Studio Ultra</h3>
+
+        <div class="compare-card card-red">
+            <h3><span style="color:var(--red)">●</span> tinybox red v2</h3>
             <ul>
-                <li><strong style="color:var(--blue)">8x more memory</strong> — run 70B+ models</li>
-                <li>Silent, tiny, energy efficient</li>
-                <li>Unified memory = no CPU↔GPU transfer bottleneck</li>
-                <li>Run multiple models simultaneously</li>
-                <li>macOS ecosystem (great for daily driver + AI box)</li>
-                <li>Holds resale value significantly better</li>
+                <li><strong style="color:var(--red)">778 TFLOPS</strong> raw compute</li>
+                <li>High throughput for small-medium models</li>
+                <li>Rack or freestanding, ships in a week</li>
+                <li>Training-capable at this price point</li>
+                <li>From tinygrad / George Hotz</li>
             </ul>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(239,68,68,0.2);">
+                <div style="font-size:0.75rem;color:var(--red);font-weight:600;margin-bottom:6px;">↓ Downsides</div>
+                <ul>
+                    <li style="color:var(--text-dim)">16 GB/card limits large models</li>
+                    <li style="color:var(--text-dim)">$12K steep for 64 GB total</li>
+                    <li style="color:var(--text-dim)">Loud, power-hungry</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="compare-card card-cyan">
+            <h3><span style="color:var(--cyan)">●</span> M5 Max MBP 128 GB</h3>
+            <ul>
+                <li><strong style="color:var(--cyan)">Runs 120B models on a laptop</strong></li>
+                <li>88 t/s on gpt-oss-120B Q8 — real</li>
+                <li>Silent, portable, all-day battery</li>
+                <li>Best $/GB of memory here</li>
+                <li>Daily driver + inference box in one</li>
+            </ul>
+            <div style="margin-top:14px;padding-top:12px;border-top:1px solid rgba(239,68,68,0.2);">
+                <div style="font-size:0.75rem;color:var(--red);font-weight:600;margin-bottom:6px;">↓ Downsides</div>
+                <ul>
+                    <li style="color:var(--text-dim)">No CUDA — some ML tools need workarounds</li>
+                    <li style="color:var(--text-dim)">Can't run 400B+ models</li>
+                    <li style="color:var(--text-dim)">Not upgradeable</li>
+                </ul>
+            </div>
         </div>
     </div>
 
-    <div class="compare-row" style="margin-top:16px;">
-        <div class="compare-card" style="border-left:3px solid var(--red);">
-            <h3><span style="color:var(--red)">▼</span> 3090 Downsides</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px;margin:14px auto 0;">
+        <div class="compare-card card-blue">
+            <h3><span style="color:var(--blue)">●</span> M5 Ultra Mac Studio</h3>
             <ul>
-                <li style="color:var(--text-dim)">24GB VRAM ceiling — locked out of 70B+ models</li>
-                <li style="color:var(--text-dim)">Loud, hot, power-hungry</li>
-                <li style="color:var(--text-dim)">Needs full PC build around it</li>
-                <li style="color:var(--text-dim)">Linux preferred (Windows ML support is pain)</li>
+                <li><strong style="color:var(--blue)">256 GB unified</strong> — runs 400B+ models</li>
+                <li>Silent, desk-friendly, always-on</li>
+                <li>Multi-model serving, 8+ concurrent</li>
+                <li>Best privacy: no cloud needed, ever</li>
             </ul>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(239,68,68,0.2);">
+                <ul><li style="color:var(--text-dim)">Coming June 2026, ~$8–10K</li></ul>
+            </div>
         </div>
-        <div class="compare-card" style="border-left:3px solid var(--red);">
-            <h3><span style="color:var(--red)">▼</span> Ultra Downsides</h3>
+
+        <div class="compare-card card-purple">
+            <h3><span style="color:var(--purple)">●</span> tinybox green v2</h3>
             <ul>
-                <li style="color:var(--text-dim)">$7-9K — serious investment</li>
-                <li style="color:var(--text-dim)">Slower per-token on small models vs NVIDIA</li>
-                <li style="color:var(--text-dim)">No CUDA — some ML libraries need workarounds</li>
-                <li style="color:var(--text-dim)">Can't upgrade components individually</li>
+                <li><strong style="color:var(--purple)">221 t/s on 120B</strong> — 2.5× M5 Max</li>
+                <li>6,512 t/s prompt processing</li>
+                <li>384 GB — runs everything</li>
+                <li>Production-grade multi-model serving</li>
             </ul>
+            <div style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(239,68,68,0.2);">
+                <ul><li style="color:var(--text-dim)">$65K, data center power + noise</li></ul>
+            </div>
         </div>
     </div>
 </section>
 
-<!-- SLIDE 8: USE CASE SCENARIOS -->
+<!-- ═══════════════════════════════════════════════
+     SLIDE 8: USE CASES
+     ═══════════════════════════════════════════════ -->
 <section class="slide" data-title="Use Cases">
     <h2>Pick Your Scenario</h2>
     <p class="section-sub">Different goals, different machines</p>
@@ -734,95 +1118,140 @@
             <div class="icon">🧪</div>
             <h3>Learning & Experimenting</h3>
             <p>Running small models, trying fine-tuning, building RAG pipelines, learning ML</p>
-            <p class="rec rec-green">→ 3090. Cheaper, CUDA ecosystem, great for learning.</p>
+            <p class="rec rec-green">→ RTX 3090. Cheapest, CUDA ecosystem, great for learning the stack.</p>
         </div>
+
+        <div class="scenario-card">
+            <div class="icon">💻</div>
+            <h3>Portable Powerhouse</h3>
+            <p>You want 120B models on the road, coffee shop coding, AI-assisted work anywhere</p>
+            <p class="rec rec-cyan">→ M5 Max MBP. 88 t/s on 120B from a laptop is genuinely wild.</p>
+        </div>
+
         <div class="scenario-card">
             <div class="icon">🤖</div>
-            <h3>AI Agent / Always-On Assistant</h3>
-            <p>24/7 inference server, coding agent, home automation, personal AI</p>
-            <p class="rec rec-blue">→ Mac Ultra. Silent, low power, runs large models nonstop.</p>
+            <h3>Always-On AI Server</h3>
+            <p>24/7 inference, coding agent, home automation, personal AI assistant</p>
+            <p class="rec rec-blue">→ M5 Ultra (June 2026). Silent, low power, 256 GB, runs the biggest models nonstop.</p>
         </div>
+
         <div class="scenario-card">
             <div class="icon">🏥</div>
             <h3>Healthcare / Private Data</h3>
-            <p>HIPAA-sensitive inference, patient records, clinical docs — can't touch the cloud</p>
-            <p class="rec rec-blue">→ Mac Ultra. Need the biggest models for accuracy on medical text.</p>
+            <p>HIPAA-sensitive inference, clinical docs — must stay on-premise, needs top accuracy</p>
+            <p class="rec rec-blue">→ M5 Ultra or tinybox green. Need 70B+ models for medical accuracy. No cloud.</p>
         </div>
+
         <div class="scenario-card">
-            <div class="icon">💻</div>
-            <h3>Code Generation / Dev Tool</h3>
-            <p>Local Copilot, code completion, running DeepSeek Coder or Qwen Coder</p>
-            <p class="rec rec-either">→ Either. 3090 fine for 7-33B coders. Ultra if you want 70B+.</p>
+            <div class="icon">🚀</div>
+            <h3>High-Throughput Training</h3>
+            <p>Fine-tuning, training runs, multi-GPU workloads, research</p>
+            <p class="rec rec-red">→ tinybox red v2. 778 TFLOPS, ships this week, $12K — purpose-built for this.</p>
         </div>
+
+        <div class="scenario-card">
+            <div class="icon">🏭</div>
+            <h3>Production API / Enterprise</h3>
+            <p>Serving models to users, multi-tenant, need maximum throughput and model capacity</p>
+            <p class="rec rec-purple">→ tinybox green. 221+ t/s generation, 6,512 t/s prompt, runs everything simultaneously.</p>
+        </div>
+
         <div class="scenario-card">
             <div class="icon">🎨</div>
             <h3>Image / Video Generation</h3>
-            <p>Stable Diffusion, Flux, ComfyUI, video models</p>
-            <p class="rec rec-green">→ 3090. CUDA is king for diffusion models. Most tools don't support MPS well.</p>
+            <p>Stable Diffusion, Flux, ComfyUI — CUDA-optimized workflows</p>
+            <p class="rec rec-green">→ RTX 3090. CUDA is king for diffusion. MPS support still catching up.</p>
         </div>
+
         <div class="scenario-card">
-            <div class="icon">📈</div>
-            <h3>Startup / Production API</h3>
-            <p>Serving models to users, multi-tenant, need reliability</p>
-            <p class="rec rec-blue">→ Mac Ultra. More headroom, silent, reliable, multi-model serving.</p>
+            <div class="icon">🔬</div>
+            <h3>Running 400B+ Models</h3>
+            <p>DeepSeek-V3, Llama 3.1 405B, future frontier open models</p>
+            <p class="rec rec-blue">→ M5 Ultra (256 GB) or tinybox green (384 GB). Nothing else comes close.</p>
+        </div>
+
+        <div class="scenario-card">
+            <div class="icon">⚡</div>
+            <h3>Budget Code Assistant</h3>
+            <p>Local Copilot, DeepSeek Coder 33B, Qwen Coder — fast completions</p>
+            <p class="rec rec-either">→ Either. 3090 great for 7–33B coders. M5 Max if you want 70B+.</p>
         </div>
     </div>
 </section>
 
-<!-- SLIDE 9: WHAT ABOUT MULTI-GPU? -->
-<section class="slide" data-title="Multi-GPU">
-    <h2>What About Multiple 3090s?</h2>
-    <p class="section-sub">The obvious counter-argument</p>
-
-    <div class="compare-row">
-        <div class="compare-card card-green">
-            <h3><span style="color:var(--green)">●</span> 2x 3090 Build (~$3,000-3,500)</h3>
-            <ul>
-                <li>48GB combined VRAM — runs 70B Q4 models</li>
-                <li>Higher throughput for batch inference</li>
-                <li>Still 2-3x cheaper than Mac Ultra</li>
-                <li>Can fine-tune larger models</li>
-            </ul>
-        </div>
-        <div class="compare-card" style="border-left:3px solid var(--red);">
-            <h3><span style="color:var(--red)">●</span> The Catch</h3>
-            <ul>
-                <li style="color:var(--text-dim)">700W+ power draw — serious heat and noise</li>
-                <li style="color:var(--text-dim)">NVLink bridge or PCIe split = latency overhead</li>
-                <li style="color:var(--text-dim)">Need beefy PSU (1000W+), big case, good airflow</li>
-                <li style="color:var(--text-dim)">Still only 48GB vs 192GB — still can't run 100B+ FP16</li>
-                <li style="color:var(--text-dim)">Software support for multi-GPU is inconsistent</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="callout">
-        <strong>The gap narrows but doesn't close.</strong> 2x 3090 is a legit option if you're okay with the noise/power/complexity. But the Ultra's 192GB unified memory is still 4x more, with none of the multi-GPU headaches.
-    </div>
-</section>
-
-<!-- SLIDE 10: BOTTOM LINE -->
+<!-- ═══════════════════════════════════════════════
+     SLIDE 9: BOTTOM LINE
+     ═══════════════════════════════════════════════ -->
 <section class="slide" data-title="Bottom Line">
     <h2>The Bottom Line</h2>
-    <p class="section-sub">My honest recommendation</p>
+    <p class="section-sub">Five tiers, five clear use cases</p>
 
-    <div class="bottom-cards">
-        <div class="bottom-card" style="background:var(--green-dim);">
-            <h3><span style="color:var(--green)">🟢</span> Buy the 3090 if...</h3>
-            <p>
-                You want to <span class="highlight">learn and experiment cheaply</span>. You're running models under 30B params. You care about <span class="highlight">image/video generation</span> (CUDA required). Budget is under $2K. You're comfortable building a PC and running Linux. You want the option to <span class="highlight">fine-tune</span> models. You're okay with noise and power draw.
-            </p>
+    <div class="tier-cards">
+        <div class="tier-card t-green">
+            <div class="tier-name">Budget</div>
+            <div class="tier-price">RTX 3090<br>~$1,500</div>
+            <div class="tier-for">
+                ✦ Learning ML<br>
+                ✦ Small models (≤30B)<br>
+                ✦ Image/video gen<br>
+                ✦ Fine-tuning experiments<br>
+                ✦ CUDA-first tooling<br><br>
+                <span style="color:var(--red)">✗ Can't run 70B+ models</span>
+            </div>
         </div>
-        <div class="bottom-card" style="background:var(--blue-dim);">
-            <h3><span style="color:var(--blue)">🔵</span> Buy the Mac Ultra if...</h3>
-            <p>
-                You want to run the <span class="highlight">best open models</span> (70B+) locally. You need it <span class="highlight">always-on and silent</span>. You're handling <span class="highlight">private/regulated data</span>. You want it as your daily computer AND inference server. You value <span class="highlight">simplicity</span> — plug in and go. You're building a product, not just learning.
-            </p>
+
+        <div class="tier-card t-red">
+            <div class="tier-name">Mid</div>
+            <div class="tier-price">tinybox red<br>$12,000</div>
+            <div class="tier-for">
+                ✦ High-throughput inference<br>
+                ✦ Training runs<br>
+                ✦ Multi-GPU workloads<br>
+                ✦ Ships this week<br><br>
+                <span style="color:var(--red)">✗ 16 GB/card limits<br>large single-GPU models</span>
+            </div>
+        </div>
+
+        <div class="tier-card t-cyan">
+            <div class="tier-name">Premium</div>
+            <div class="tier-price">M5 Max MBP<br>~$5,500</div>
+            <div class="tier-for">
+                ✦ 120B models on a laptop<br>
+                ✦ Silent + portable<br>
+                ✦ Daily driver + AI box<br>
+                ✦ Best $/GB ratio<br><br>
+                <span style="color:var(--red)">✗ Can't run 400B+ models</span>
+            </div>
+        </div>
+
+        <div class="tier-card t-blue">
+            <div class="tier-name">High-End</div>
+            <div class="tier-price">M5 Ultra<br>~$9,000</div>
+            <div class="tier-for">
+                ✦ 400B+ models locally<br>
+                ✦ Silent, desk-friendly<br>
+                ✦ Multi-model serving<br>
+                ✦ Private data, no cloud<br>
+                ✦ Always-on AI server<br><br>
+                <span style="color:var(--orange)">⚠ Arriving June 2026</span>
+            </div>
+        </div>
+
+        <div class="tier-card t-purple">
+            <div class="tier-name">Enterprise</div>
+            <div class="tier-price">tinybox green<br>$65,000</div>
+            <div class="tier-for">
+                ✦ 221 t/s on 120B (1 card)<br>
+                ✦ 6,512 t/s prompt proc.<br>
+                ✦ 384 GB — runs anything<br>
+                ✦ Production API serving<br><br>
+                <span style="color:var(--red)">✗ Data center power &amp; noise</span>
+            </div>
         </div>
     </div>
 
     <div class="callout" style="border-left-color:var(--cyan); margin-top:20px;">
-        <strong>The middle path:</strong> Start with a 3090 build (~$1,500). Learn what models you actually use and how much VRAM you need. If you outgrow 24GB — and you probably will — sell it and upgrade to a Mac Studio. The 3090 holds decent resale value and you'll know exactly what you need by then.
+        <strong>The middle path:</strong> Start with an RTX 3090 build (~$1,500). Learn what models you actually use and how much memory you need in practice. If you outgrow 24 GB — and you probably will — the M5 Max MacBook Pro delivers 128 GB unified memory and <em>runs 120B models on a laptop</em> for ~$5,500. That's the sweet spot for 2026.
     </div>
 </section>
 
