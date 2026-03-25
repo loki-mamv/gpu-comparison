@@ -1180,7 +1180,246 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════
-     SLIDE 9: BOTTOM LINE
+     SLIDE 9: TURBOQUANT
+     ═══════════════════════════════════════════════ -->
+<section class="slide" data-title="TurboQuant" style="background: radial-gradient(ellipse at 30% 40%, rgba(34,197,94,0.06) 0%, transparent 55%), radial-gradient(ellipse at 70% 60%, rgba(6,182,212,0.06) 0%, transparent 55%), var(--bg);">
+    <h2 style="display:flex;align-items:center;gap:12px;">
+        <span style="font-size:1.6rem;">⚡</span> Google TurboQuant — Game Changer
+    </h2>
+    <p class="section-sub">Published March 25, 2026 — three algorithms that rewrite the rules of local inference</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:960px;margin:24px auto 0;">
+        <!-- Left: What it is -->
+        <div class="compare-card" style="border-color:rgba(34,197,94,0.2);background:var(--bg-card);">
+            <h3 style="color:var(--green);margin-bottom:14px;">🧬 What It Is</h3>
+            <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+                <li style="font-size:0.87rem;line-height:1.5;padding-left:18px;position:relative;">
+                    <span style="position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--green);"></span>
+                    <strong style="color:var(--green)">Three algorithms:</strong> TurboQuant, PolarQuant, QJL — compress LLM KV cache by <strong style="color:var(--text-bright)">6×</strong>
+                </li>
+                <li style="font-size:0.87rem;line-height:1.5;padding-left:18px;position:relative;">
+                    <span style="position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--green);"></span>
+                    <strong style="color:var(--green)">Zero accuracy loss</strong> with up to <strong style="color:var(--text-bright)">8× speedup</strong>
+                </li>
+                <li style="font-size:0.87rem;line-height:1.5;padding-left:18px;position:relative;">
+                    <span style="position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--green);"></span>
+                    Compresses KV cache to <strong style="color:var(--text-bright)">3 bits per value</strong>
+                </li>
+                <li style="font-size:0.87rem;line-height:1.5;padding-left:18px;position:relative;">
+                    <span style="position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--green);"></span>
+                    <strong style="color:var(--cyan)">"Data-oblivious"</strong> — no dataset-specific tuning needed
+                </li>
+                <li style="font-size:0.87rem;line-height:1.5;padding-left:18px;position:relative;">
+                    <span style="position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:var(--green);"></span>
+                    Tested on Llama-3.1-8B, Ministral-7B — <strong style="color:var(--text-bright)">100% retrieval accuracy</strong> up to 104K context
+                </li>
+            </ul>
+        </div>
+
+        <!-- Right: Before/After visual -->
+        <div class="compare-card" style="border-color:rgba(6,182,212,0.2);background:var(--bg-card);">
+            <h3 style="color:var(--cyan);margin-bottom:14px;">📉 Memory Impact (Projected)</h3>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+                <div>
+                    <div style="font-size:0.78rem;color:var(--text-dim);margin-bottom:6px;font-weight:600;">Qwen 2.5 72B (Q6_K)</div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div style="flex:1;height:24px;background:rgba(239,68,68,0.15);border-radius:6px;position:relative;overflow:hidden;">
+                            <div style="width:100%;height:100%;background:linear-gradient(90deg,#b91c1c,#ef4444);border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:0.72rem;font-weight:600;color:#fff;">60 GB</div>
+                        </div>
+                        <span style="color:var(--text-dim);font-size:0.8rem;">→</span>
+                        <div style="flex:0.17;height:24px;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:600;color:#fff;">~10 GB</div>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:0.78rem;color:var(--text-dim);margin-bottom:6px;font-weight:600;">MiniMax M2.5 228B MoE</div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div style="flex:1;height:24px;background:rgba(239,68,68,0.15);border-radius:6px;position:relative;overflow:hidden;">
+                            <div style="width:100%;height:100%;background:linear-gradient(90deg,#b91c1c,#ef4444);border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:0.72rem;font-weight:600;color:#fff;">110 GB</div>
+                        </div>
+                        <span style="color:var(--text-dim);font-size:0.8rem;">→</span>
+                        <div style="flex:0.16;height:24px;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:600;color:#fff;">~18 GB</div>
+                    </div>
+                </div>
+                <div>
+                    <div style="font-size:0.78rem;color:var(--text-dim);margin-bottom:6px;font-weight:600;">DeepSeek-V3 671B</div>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <div style="flex:1;height:24px;background:rgba(239,68,68,0.15);border-radius:6px;position:relative;overflow:hidden;">
+                            <div style="width:100%;height:100%;background:linear-gradient(90deg,#b91c1c,#ef4444);border-radius:6px;display:flex;align-items:center;padding-left:8px;font-size:0.72rem;font-weight:600;color:#fff;">250 GB</div>
+                        </div>
+                        <span style="color:var(--text-dim);font-size:0.8rem;">→</span>
+                        <div style="flex:0.17;height:24px;background:linear-gradient(90deg,#16a34a,#22c55e);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:600;color:#fff;">~42 GB</div>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top:12px;font-size:0.78rem;color:var(--text-dim);text-align:center;font-style:italic;">
+                Red = current weight size &nbsp;→&nbsp; Green = with TurboQuant KV cache compression
+            </div>
+        </div>
+    </div>
+
+    <!-- Community status -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:960px;margin:16px auto 0;">
+        <div style="background:var(--bg-card);border-radius:12px;padding:18px 22px;border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-size:0.78rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">📡 Community Status</div>
+            <p style="font-size:0.85rem;line-height:1.6;color:var(--text);">
+                r/LocalLLaMA already porting to <strong style="color:var(--cyan);">MLX</strong> (Apple's ML framework) — multiple threads in the last 24h. Research paper published today, MLX port in active development. <strong style="color:var(--green);">Expect integration within weeks.</strong>
+            </p>
+        </div>
+        <div style="background:var(--bg-card);border-radius:12px;padding:18px 22px;border:1px solid rgba(255,255,255,0.06);">
+            <div style="font-size:0.78rem;color:var(--text-dim);font-weight:600;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">💡 Why This Matters</div>
+            <p style="font-size:0.85rem;line-height:1.6;color:var(--text);">
+                Models that need <span style="color:var(--red);font-weight:600;">60 GB</span> today could fit in <span style="color:var(--green);font-weight:600;">~10 GB</span> with the same quality. This isn't lossy quantization — it's mathematically lossless KV cache compression.
+            </p>
+        </div>
+    </div>
+
+    <!-- M5 Max callout -->
+    <div class="callout" style="border-left-color:var(--cyan);margin-top:16px;max-width:960px;">
+        <strong style="color:var(--cyan);">🍎 What this means for M5 Max (128 GB):</strong> Once TurboQuant lands in MLX, 128 GB of unified memory could theoretically run <strong style="color:var(--text-bright);">400B+ parameter models</strong> — territory previously exclusive to the M5 Ultra or tinybox green. The M5 Max goes from "runs 120B comfortably" to "runs nearly everything."
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 10: MODEL HARDWARE REQUIREMENTS
+     ═══════════════════════════════════════════════ -->
+<section class="slide" data-title="Requirements">
+    <h2>Model Hardware Requirements</h2>
+    <p class="section-sub">What you actually need to run each model locally</p>
+
+    <div class="spec-wrap" style="margin-top:20px;">
+        <div style="display:grid;grid-template-columns:170px 80px 110px 95px 85px 95px 110px 110px;min-width:860px;">
+            <!-- Headers -->
+            <div class="hdr">Model</div>
+            <div class="hdr">Params</div>
+            <div class="hdr">Quantization</div>
+            <div class="hdr">Model Size</div>
+            <div class="hdr">Min RAM</div>
+            <div class="hdr">Rec. RAM</div>
+            <div class="hdr">SSD</div>
+            <div class="hdr" style="color:var(--cyan);">M5 Max tok/s</div>
+
+            <!-- DeepSeek-R1 8B -->
+            <div class="cell lbl">DeepSeek-R1 8B</div>
+            <div class="cell">8B</div>
+            <div class="cell">Q6_K (GGUF)</div>
+            <div class="cell winner">6.3 GB</div>
+            <div class="cell winner">8 GB</div>
+            <div class="cell">16 GB</div>
+            <div class="cell winner">Any SSD fine</div>
+            <div class="cell winner">73 tok/s</div>
+
+            <!-- Gemma 3 27B -->
+            <div class="cell lbl">Gemma 3 27B</div>
+            <div class="cell">27B</div>
+            <div class="cell">Q6_K (GGUF)</div>
+            <div class="cell">21 GB</div>
+            <div class="cell">24 GB</div>
+            <div class="cell">32 GB</div>
+            <div class="cell">NVMe preferred</div>
+            <div class="cell">21 tok/s</div>
+
+            <!-- Qwen 3.5 27B -->
+            <div class="cell lbl">Qwen 3.5 27B</div>
+            <div class="cell">27B</div>
+            <div class="cell">4-bit (MLX)</div>
+            <div class="cell winner">16 GB</div>
+            <div class="cell">24 GB</div>
+            <div class="cell">32 GB</div>
+            <div class="cell">NVMe preferred</div>
+            <div class="cell winner">32 tok/s <span style="color:var(--cyan);font-size:0.72rem;">(MLX)</span></div>
+
+            <!-- MiniMax M2.5 -->
+            <div class="cell lbl" style="color:var(--orange);">MiniMax M2.5</div>
+            <div class="cell">228B MoE<br><span style="font-size:0.72rem;color:var(--text-dim);">10B active</span></div>
+            <div class="cell">Q3_K_XL (GGUF)</div>
+            <div class="cell warn">~110 GB</div>
+            <div class="cell warn">128 GB</div>
+            <div class="cell warn">128 GB+</div>
+            <div class="cell warn">NVMe required</div>
+            <div class="cell winner">62 tok/s</div>
+
+            <!-- Qwen 2.5 72B -->
+            <div class="cell lbl">Qwen 2.5 72B</div>
+            <div class="cell">72B</div>
+            <div class="cell">Q6_K (GGUF)</div>
+            <div class="cell">60 GB</div>
+            <div class="cell">64 GB</div>
+            <div class="cell">96 GB</div>
+            <div class="cell warn">NVMe required</div>
+            <div class="cell">7.6 tok/s</div>
+
+            <!-- Llama 3.1 70B -->
+            <div class="cell lbl">Llama 3.1 70B</div>
+            <div class="cell">70B</div>
+            <div class="cell">Q4_K_M (GGUF)</div>
+            <div class="cell">42 GB</div>
+            <div class="cell">48 GB</div>
+            <div class="cell">64 GB</div>
+            <div class="cell warn">NVMe required</div>
+            <div class="cell">~12 tok/s</div>
+
+            <!-- DeepSeek-V3 -->
+            <div class="cell lbl" style="color:var(--purple);">DeepSeek-V3 671B</div>
+            <div class="cell">671B MoE</div>
+            <div class="cell">Q2-Q3</div>
+            <div class="cell no">~250 GB</div>
+            <div class="cell no">256 GB+</div>
+            <div class="cell no">384 GB</div>
+            <div class="cell no">Fast NVMe</div>
+            <div class="cell" style="color:var(--blue);">M5 Ultra only</div>
+
+            <!-- TurboQuant divider -->
+            <div class="hdr" style="grid-column:1/-1;background:var(--green-dim);color:var(--green);text-align:center;font-size:0.8rem;letter-spacing:1.2px;">
+                ⚡ WITH TURBOQUANT (PROJECTED)
+            </div>
+
+            <!-- TQ: 72B -->
+            <div class="cell lbl" style="background:var(--green-dim);">Qwen 2.5 72B</div>
+            <div class="cell" style="background:var(--green-dim);">72B</div>
+            <div class="cell" style="background:var(--green-dim);">Q6_K + TQ</div>
+            <div class="cell winner" style="background:var(--green-dim);">60 → <strong>~10 GB</strong></div>
+            <div class="cell winner" style="background:var(--green-dim);">16 GB</div>
+            <div class="cell winner" style="background:var(--green-dim);">24 GB</div>
+            <div class="cell winner" style="background:var(--green-dim);">Any SSD</div>
+            <div class="cell winner" style="background:var(--green-dim);">↑ faster</div>
+
+            <!-- TQ: MiniMax -->
+            <div class="cell lbl" style="background:var(--green-dim);">MiniMax M2.5</div>
+            <div class="cell" style="background:var(--green-dim);">228B MoE</div>
+            <div class="cell" style="background:var(--green-dim);">Q3 + TQ</div>
+            <div class="cell winner" style="background:var(--green-dim);">110 → <strong>~18 GB</strong></div>
+            <div class="cell winner" style="background:var(--green-dim);">24 GB</div>
+            <div class="cell winner" style="background:var(--green-dim);">32 GB</div>
+            <div class="cell winner" style="background:var(--green-dim);">NVMe pref.</div>
+            <div class="cell winner" style="background:var(--green-dim);">↑ faster</div>
+
+            <!-- TQ: 671B -->
+            <div class="cell lbl" style="background:var(--green-dim);">DeepSeek-V3</div>
+            <div class="cell" style="background:var(--green-dim);">671B MoE</div>
+            <div class="cell" style="background:var(--green-dim);">Q2 + TQ</div>
+            <div class="cell winner" style="background:var(--green-dim);">250 → <strong>~42 GB</strong></div>
+            <div class="cell winner" style="background:var(--green-dim);">48 GB</div>
+            <div class="cell winner" style="background:var(--green-dim);">64 GB</div>
+            <div class="cell winner" style="background:var(--green-dim);">NVMe req.</div>
+            <div class="cell" style="background:var(--green-dim);color:var(--cyan);font-weight:600;">M5 Max! 🎉</div>
+        </div>
+    </div>
+
+    <!-- Notes -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:960px;margin:16px auto 0;">
+        <div style="background:var(--bg-card);border-radius:10px;padding:14px 18px;border:1px solid rgba(255,255,255,0.06);font-size:0.78rem;line-height:1.6;">
+            <strong style="color:var(--text-dim);">💾 SSD:</strong> <span style="color:var(--text);">NVMe Gen3+ minimum for models &gt;20 GB (initial load). Gen4 recommended. Models run from RAM after loading.</span><br>
+            <strong style="color:var(--text-dim);">🧮 Rule of thumb:</strong> <span style="color:var(--text);">Model size + 2–4 GB overhead = min RAM. Add 30% for comfort.</span>
+        </div>
+        <div style="background:var(--bg-card);border-radius:10px;padding:14px 18px;border:1px solid rgba(255,255,255,0.06);font-size:0.78rem;line-height:1.6;">
+            <strong style="color:var(--text-dim);">🍎 RAM:</strong> <span style="color:var(--text);">Apple unified memory (M5 Max: LPDDR5X, 614 GB/s). Discrete GPUs: GDDR6X VRAM is separate.</span><br>
+            <strong style="color:var(--text-dim);">📦 Formats:</strong> <span style="color:var(--text);">GGUF (llama.cpp) and MLX native (Apple). MLX is ~2× faster for some architectures (e.g., Qwen 3.5).</span>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SLIDE 11: BOTTOM LINE
      ═══════════════════════════════════════════════ -->
 <section class="slide" data-title="Bottom Line">
     <h2>The Bottom Line</h2>
